@@ -1,7 +1,7 @@
 ---
 name: virtual_env
 description: >-
-  Core skill for managing Python virtual environments (venv) across Linux,
+  Core skill for managing Python 3.14 virtual environments (venv) across Linux,
   macOS, and Windows. Use ALWAYS whenever writing Python projects or scripts
   with dependencies, installing Python packages, or executing Python code so
   dependencies stay isolated in a project-local .venv instead of the global
@@ -21,22 +21,24 @@ References:
 
 ## Rules for Python Projects & Scripts
 
-1. **Always declare dependencies** in a `requirements.txt` file at the project
+1. **Always create `.venv` with Python 3.14** so projects use a consistent
+   interpreter version.
+2. **Always declare dependencies** in a `requirements.txt` file at the project
    or skill root (and add `.venv/` to `.gitignore`).
-2. **Never run global `pip install`** when setting up a project or skill —
+3. **Never run global `pip install`** when setting up a project or skill —
    create and use a local `.venv` first.
-3. **Prefer invoking the `.venv` Python binary directly** in automated or
+4. **Prefer invoking the `.venv` Python binary directly** in automated or
    non-interactive shell commands (since each tool call may start a fresh shell
    session where activation does not persist).
 
 ## 1. Create a Virtual Environment
 
-Run from the project or skill root directory:
+Run from the project or skill root directory using **Python 3.14**:
 
 | OS / Shell | Command |
 | --- | --- |
-| **Linux / macOS** | `python3 -m venv .venv` |
-| **Windows (PowerShell / `cmd.exe`)** | `py -m venv .venv` *(or `python -m venv .venv`)* |
+| **Linux / macOS** | `python3.14 -m venv .venv` |
+| **Windows (PowerShell / `cmd.exe`)** | `py -3.14 -m venv .venv` *(or `python3.14 -m venv .venv`)* |
 
 ## 2. Activate the Virtual Environment (Interactive Shells)
 
@@ -83,8 +85,8 @@ reliably in fresh shell sessions:
 
 ## 4. Verification
 
-Confirm the virtual environment interpreter and packages are active before
-running scripts:
+Confirm the virtual environment uses Python 3.14 and has the expected packages
+installed before running scripts:
 
-- **Linux / macOS**: `./.venv/bin/python -m pip list`
-- **Windows**: `.\.venv\Scripts\python.exe -m pip list`
+- **Linux / macOS**: `./.venv/bin/python --version` and `./.venv/bin/python -m pip list`
+- **Windows**: `.\.venv\Scripts\python.exe --version` and `.\.venv\Scripts\python.exe -m pip list`
