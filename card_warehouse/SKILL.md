@@ -69,7 +69,7 @@ the rest:
    - **Magic: The Gathering**: verify a related `scryfall.com` result exists.
    - **Riftbound**: verify Riftbound or League of Legends TCG results exist
      (e.g., `riftbound.gg`, `riftboundspoiler.com`, `tcgplayer.com`).
-3. Cross-reference the Order Number (e.g., `8D87280E-B60EB8-50DDB`) in Gmail to
+3. Cross-reference the Order Number in Gmail to
    pull its price from the matching `has processed` email.
 
 ### 4. Batch-Read All Processed Orders
