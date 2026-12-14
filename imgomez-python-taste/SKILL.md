@@ -40,10 +40,10 @@ Reference baseline:
 - **Import modules, not individual functions or classes** for project code and
   most stdlib modules (Google style):
   ```python
-  import order_export_lib
-  import parse_tcgplayer_orders_lib
+  import random_lib
+  import random_lib1
 
-  md = order_export_lib.generate_markdown(orders, ...)
+  md = random_lib.generate_markdown(orders, ...)
   ```
 - **Exception for typing, ABCs, and core value types**: Direct symbol imports
   are fine for `collections.abc`, `typing`, `dataclasses`, `pathlib.Path`, and
@@ -51,7 +51,7 @@ Reference baseline:
 - **Use full, descriptive names** over terse abbreviations (e.g.,
   `run_antigravity` rather than `run_agy`).
 - **Prefix private helpers, constants, and internal methods with `_`** (e.g.,
-  `_USER_AGENT`, `_parse_date`, `_score_card`).
+  `_parse_date`, `_score_card`).
 - **Keep imports clean**: Remove unused imports immediately during refactors.
 
 ---
@@ -83,18 +83,20 @@ Reference baseline:
 
 - **Encapsulate stateful clients in classes (no module-level globals)**:
   Replace global sessions/state with a class that manages its own lifecycle
-  (`__enter__`, `__exit__`, `close()`), such as `ScryfallClient`.
+  (`__enter__`, `__exit__`, `close()`), such as `XYZClient`.
 - **Classes should own their domain abstraction, not just wrap transport**:
   High-level lookup/resolution workflows belong as methods on the client class
   (e.g., `client.resolve_set_numbers(...)`), not as free-floating functions that
   merely call `client.request(...)`.
-- **No nested inner functions**: Promote inner helpers (like a scoring closure)
-  to private methods (`_score_card`) on the class or module-level `_` helpers
+- **No nested inner functions**: Instead of creating inner helpers 
+  (like a scoring closure), create private methods (`_get_number`)
+  on the class or module-level `_` helpers
   for readability.
 - **Data structures**:
-  - Use `@dataclass` for structured records (`Card`, `CardOrder`).
+  - Use `@dataclass` for structured records.
   - When writing a standard class with encapsulated backing fields, expose
-    read-only `@property` getters matching the documented attributes.
+    read-only `@property` getters matching the documented attributes, and the
+    respective setter decorator `@<attribute>.setter`.
 - **Explicit control flow over clever shorthand**:
   - Prefer explicit `if` statements over `a = b or a` fallback tricks when
     clarity improves.
